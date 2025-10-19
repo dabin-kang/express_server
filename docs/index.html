@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>안녕 나는 강다빈 이야</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>회원가입</h1>
+    <form id="register">
+        <div class="content">
+            <input type="text" id="id">
+            <input type="password" id="password">
+        </div>
+        <button type="submit">회원가입</button>
+    </form>
+    <script>
+        const register = document.getElementById('register');
+
+        register.addEventListener('submit', (e) => {
+            const id = document.getElementById('id');
+            const password = document.getElementById('password');
+
+            console.log(id.value, password.value);
+
+            e.preventDefault(); // 기본동작을 막겠다.
+
+            fetch('http://localhost:8080/register', {
+                method: 'POST',
+                headers: {
+                    "Content-type": "application/json"
+                },
+                body: JSON.stringify({
+                    id: id.value,
+                    password: password.value
+                })
+                
+            }).then((res) => res.json()).then((result) => {
+                console.log(result);
+            })
+        })
+    </script>
+</body>
+
+</html>
